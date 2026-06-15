@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "supabase-remote-oauth": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=hctjtbqsibybgowaadhp&read_only=true"
+    },
+    "supabase-remote-token": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=hctjtbqsibybgowaadhp&read_only=true",
+      "headers": {
+        "Authorization": "Bearer [YOUR_PERSONAL_ACCESS_TOKEN]"
+      }
+    },
+    "supabase-postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:[YOUR_DATABASE_PASSWORD]@db.hctjtbqsibybgowaadhp.supabase.co:5432/postgres"
+      ]
+    },
+    "supabase-npx-token": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "[YOUR_PERSONAL_ACCESS_TOKEN]"
+      ]
+    },
+    "supabase-local-cli": {
+      "type": "http",
+      "url": "http://localhost:54321/mcp"
+    }
+  }
+}
